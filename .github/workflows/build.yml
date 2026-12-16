@@ -26,8 +26,12 @@ jobs:
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DWANT_QT5=ON
           make -j2
           make install
-      - name: Upload binary
+      - name: Upload full install
         uses: actions/upload-artifact@v4
         with:
           name: lmms-arm64-focal
-          path: /usr/bin/lmms
+          path: |
+            /usr/bin/lmms
+            /usr/share/lmms/
+            /usr/lib/lmms/
+            /usr/lib/aarch64-linux-gnu/lmms/
