@@ -21,7 +21,7 @@ jobs:
           git clone --depth 1 --branch stable-1.2 https://github.com/LMMS/lmms.git
           cd lmms
           mkdir build && cd build
-          cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+          cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DWANT_QT5=ON
           make -j2
           make install
       - name: Upload binary
