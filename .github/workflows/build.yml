@@ -18,7 +18,7 @@ jobs:
             libfftw3-dev libzita-alsa-pcmi-dev libsamplerate0-dev \
             libportmidi-dev libshout3-dev libcurl4-openssl-dev \
             libxcb1-dev libxcb-util-dev libxcb-keysyms1-dev libx11-xcb-dev \
-            lv2-dev
+            lv2-dev lilv2-dev
       - name: Build LMMS
         run: |
           git clone --depth 1 --branch stable-1.2 --recurse-submodules https://github.com/LMMS/lmms.git
@@ -27,6 +27,9 @@ jobs:
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DWANT_QT5=ON
           make -j2
           make install
+      - name: Verify LV2
+        run: |
+          grep -i "lv2\|lilv" CMakeCache.txt || echo "LV2 NOT FOUND IN CMAKE"
       - name: Upload full install
         uses: actions/upload-artifact@v4
         with:
