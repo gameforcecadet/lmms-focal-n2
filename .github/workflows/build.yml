@@ -15,7 +15,7 @@ jobs:
             qttools5-dev libqt5x11extras5-dev \
             libsndfile1-dev libfluidsynth-dev libjack-jackd2-dev \
             libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
-            libfftw3-dev libzita-alsa-pcmi-dev \
+            libfftw3-dev libzita-alsa-pcmi-dev libsamplerate0-dev \
             libportmidi-dev libshout3-dev libcurl4-openssl-dev
       - name: Build LMMS
         run: |
