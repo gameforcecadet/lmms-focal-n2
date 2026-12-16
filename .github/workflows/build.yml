@@ -18,7 +18,7 @@ jobs:
             libportmidi-dev libshout3-dev libcurl4-openssl-dev
       - name: Build LMMS
         run: |
-          git clone --depth 1 https://github.com/lmms-io/lmms.git
+          git clone --depth 1 --branch stable-1.2 https://github.com/LMMS/lmms.git
           cd lmms
           mkdir build && cd build
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr
