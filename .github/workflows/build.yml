@@ -12,6 +12,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y git cmake g++ make qtbase5-dev qt5-qmake \
+            qttools5-dev libqt5x11extras5-dev \
             libsndfile1-dev libfluidsynth-dev libjack-jackd2-dev \
             libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
             libfftw3-dev libzita-alsa-pcmi-dev \
