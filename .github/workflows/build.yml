@@ -16,7 +16,8 @@ jobs:
             libsndfile1-dev libfluidsynth-dev libjack-jackd2-dev \
             libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
             libfftw3-dev libzita-alsa-pcmi-dev libsamplerate0-dev \
-            libportmidi-dev libshout3-dev libcurl4-openssl-dev
+            libportmidi-dev libshout3-dev libcurl4-openssl-dev \
+            libxcb-atom0-dev libxcb-keysyms1-dev libxcb-util0-dev
       - name: Build LMMS
         run: |
           git clone --depth 1 --branch stable-1.2 --recurse-submodules https://github.com/LMMS/lmms.git
