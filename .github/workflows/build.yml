@@ -18,7 +18,7 @@ jobs:
             libfftw3-dev libzita-alsa-pcmi-dev libsamplerate0-dev \
             libportmidi-dev libshout3-dev libcurl4-openssl-dev \
             libxcb1-dev libxcb-util-dev libxcb-keysyms1-dev libx11-xcb-dev \
-            lv2-dev liblilv2-dev
+            lv2-dev liblilv-0-dev
       - name: Build LMMS
         run: |
           git clone --depth 1 --branch stable-1.2 --recurse-submodules https://github.com/LMMS/lmms.git
