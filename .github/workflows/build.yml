@@ -29,7 +29,7 @@ jobs:
           make install
       - name: Verify LV2
         run: |
-          grep -i "lv2\|lilv" CMakeCache.txt || echo "LV2 NOT FOUND IN CMAKE"
+          grep -i "lv2\|lilv" lmms/build/CMakeCache.txt || echo "LV2 NOT FOUND IN CMAKE"
       - name: Upload full install
         uses: actions/upload-artifact@v4
         with:
