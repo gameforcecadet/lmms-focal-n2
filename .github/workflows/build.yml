@@ -1,0 +1,29 @@
+name: build-lmms
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04-arm
+    container: ubuntu:20.04
+    steps:
+      - name: Install build deps
+        run: |
+          apt-get update
+          apt-get install -y git cmake g++ make qtbase5-dev qt5-qmake \
+            libsndfile1-dev libfluidsynth-dev libjack-jackd2-dev \
+            libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
+            libfftw3-dev liblrdf-dev libzita-alsa-pcm-1-dev \
+            libportmidi-dev libporttime-dev libshout3-dev libcurl4-openssl-dev
+      - name: Build LMMS
+        run: |
+          git clone --depth 1 https://github.com/lmms-io/lmms.git
+          cd lmms
+          mkdir build && cd build
+          cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+          make -j2
+          make install
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: lmms-arm64-focal
+          path: /usr/bin/lmms
