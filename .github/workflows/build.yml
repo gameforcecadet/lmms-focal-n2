@@ -12,8 +12,8 @@ jobs:
           apt-get install -y git cmake g++ make qtbase5-dev qt5-qmake \
             libsndfile1-dev libfluidsynth-dev libjack-jackd2-dev \
             libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
-            libfftw3-dev liblrdf-dev libzita-alsa-pcm-1-dev \
-            libportmidi-dev libporttime-dev libshout3-dev libcurl4-openssl-dev
+            libfftw3-dev liblrdf-dev libzita-alsa-pcmi-dev \
+            libportmidi-dev libshout3-dev libcurl4-openssl-dev
       - name: Build LMMS
         run: |
           git clone --depth 1 https://github.com/lmms-io/lmms.git
