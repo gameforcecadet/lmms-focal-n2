@@ -17,8 +17,7 @@ jobs:
             libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
             libfftw3-dev libzita-alsa-pcmi-dev libsamplerate0-dev \
             libportmidi-dev libshout3-dev libcurl4-openssl-dev \
-            libxcb1-dev libxcb-util-dev libxcb-keysyms1-dev libx11-xcb-dev \
-            carla-standalone-dev carla-native-plugin-dev
+            libxcb1-dev libxcb-util-dev libxcb-keysyms1-dev libx11-xcb-dev
       - name: Build LMMS
         run: |
           git clone --depth 1 --branch stable-1.2 --recurse-submodules https://github.com/LMMS/lmms.git
@@ -27,9 +26,6 @@ jobs:
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DWANT_QT5=ON
           make -j2
           make install
-      - name: Check Carla
-        run: |
-          grep -i "carla" lmms/build/CMakeCache.txt
       - name: Upload full install
         uses: actions/upload-artifact@v4
         with:
