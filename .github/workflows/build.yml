@@ -17,8 +17,7 @@ jobs:
             libsdl1.2-dev libsdl-mixer1.2-dev libvorbis-dev libopus-dev \
             libfftw3-dev libzita-alsa-pcmi-dev libsamplerate0-dev \
             libportmidi-dev libshout3-dev libcurl4-openssl-dev \
-            libxcb1-dev libxcb-util-dev libxcb-keysyms1-dev libx11-xcb-dev \
-            lv2-dev liblilv-dev
+            libxcb1-dev libxcb-util-dev libxcb-keysyms1-dev libx11-xcb-dev
       - name: Build LMMS
         run: |
           git clone --depth 1 --branch stable-1.2 --recurse-submodules https://github.com/LMMS/lmms.git
@@ -27,9 +26,11 @@ jobs:
           cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DWANT_QT5=ON
           make -j2
           make install
-      - name: Verify LV2
+      - name: Download Carla
         run: |
-          grep -i "lv2\|lilv" lmms/build/CMakeCache.txt || echo "LV2 NOT FOUND IN CMAKE"
+          CARLA_URL=$(curl -s https://api.github.com/repos/falkTX/Carla/releases/latest | grep "browser_download_url.*arm64.*deb" | head -1 | cut -d '"' -f 4)
+          curl -L -o /carla.deb "$CARLA_URL"
+          ls -la /carla.deb
       - name: Upload full install
         uses: actions/upload-artifact@v4
         with:
@@ -38,4 +39,4 @@ jobs:
             /usr/bin/lmms
             /usr/share/lmms/
             /usr/lib/lmms/
-            /usr/lib/aarch64-linux-gnu/lmms/
+            /carla.deb
